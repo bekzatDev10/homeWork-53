@@ -27,10 +27,12 @@ const App = () => {
 
 
   const handleAdd = () => {
-    const task = {id: crypto.randomUUID(), name: currentTask};
+    const name = currentTask.trim();
+    if (!name) return;
+
+    const task = {id: crypto.randomUUID(), name};
     setTasks([...tasks, task]);
     setCurrentTask('');
-
   }
   return (
       <div className="todo-list">
